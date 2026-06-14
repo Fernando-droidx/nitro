@@ -1,7 +1,8 @@
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "pathe";
-import { describe, expect, it } from "vitest";
+import type { EventHandlerRequest } from "nitro";
+import { describe, expect, expectTypeOf, it } from "vitest";
 import { createNitro, writeTypes } from "nitro/builder";
 
 describe("writeTypes auto-import resolution", () => {
@@ -62,5 +63,11 @@ describe("writeTypes auto-import resolution", () => {
       specifier.endsWith("exports-only-pkg"),
       `specifier should not end at the package directory, got ${specifier}`
     ).toBe(false);
+  });
+});
+
+describe("runtime type exports", () => {
+  it("exports the request type used by defineHandler", () => {
+    expectTypeOf<EventHandlerRequest>().toBeObject();
   });
 });
